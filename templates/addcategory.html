@@ -1,0 +1,29 @@
+{% extends 'base.html'%}
+{% load crispy_forms_tags %}
+{% block content %}
+ <div class="all-title-box">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2>Addcategories</h2>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">About us</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+<div class=" container p-5  w-60 border border-1 border-success mt-5 mb-5">
+
+    <h1 class="text-center text-success ">AddCategories</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{form|crispy}}
+
+        <input type="submit" class="btn btn-success ">
+
+    </form>
+
+</div>
+{% endblock %}

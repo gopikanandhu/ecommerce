@@ -1,0 +1,48 @@
+{% extends 'base.html'%}
+{% load crispy_forms_tags %}
+{% block content %}
+ <div class="all-title-box">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2>OrderSummary</h2>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">Summary</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+ </div>
+     <div class="container text-center mt-5 mb-5 p-5 border border-danger">
+         <h4>Order Summary</h4>
+         {% for i in orders %}
+          <div class="container text-center mt-5 mb-5 p-5 border border-danger w-50">
+              <h4>Order No:<span class="text-danger">{{i.order_id}}</span></h4>
+              <p>Order Total:{{i.amount}}</p>
+              <p>Ordered On:{{i.ordered_date}}</p>
+              <p>Order status:<span class="text-success">{{i.delivery_status}}</span></p>
+              <hr>
+                {% for j  in i.products.all %}
+               <div class="card mb-3" style="max-width: 540px;">
+  <div class="row g-0">
+    <div class="col-md-4">
+      <img src="{{j.product.image.url}}" class=" rounded-start" height="150px" width="100%" alt="...">
+    </div>
+    <div class="col-md-8">
+      <div class="card-body">
+        <h5 class="card-title"><b>Product Name:</b>{{j.product.name}}</h5>
+        <p class="card-text">Price:{{j.product.price}}</p>
+        <p class="card-text">Quantity:{{j.quantity}}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+              {% endfor %}
+
+
+    </div>
+         {% endfor%}
+     </div>
+{% endblock %}

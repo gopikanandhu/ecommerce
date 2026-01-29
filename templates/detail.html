@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+
+ <div class="all-title-box">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2>Products</h2>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">About us</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End All Title Box -->
+
+    <!-- Start About Page  -->
+    <div class="about-box-main">
+        <div class="container">
+            <div class="row">
+
+				<div class="col-lg-6">
+                    <div class="banner-frame"> <img class="img-fluid" src="{{product.image.url}}" alt="" />
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="noo-sh-title-top ">{{product.name}}</h2>
+                    <hr>
+                    <h2 class="mt-3">Price:<span>RS.{{product.price}}</span></h2>
+                    <h4 class="mt-3">Currenty
+                        {%if product.stock > 0 %}
+                        {{product.stock}} items available
+                        {% else %}
+                         No items available
+                        {% endif %}</h4>
+                    <h3 class="mt-3">Short Description</h3>
+                    <hr>
+                    <p style="line-height:2;text-align:justify">{{product.description}}</p>
+                    {% if user.is_superuser == True %}
+                    <a class="btn hvr-hover" href="{% url 'shop:addstock' product.id  %}">AddStock</a>
+                    {% else %}
+                    {% if product.stock > 0 %}
+					<a class="btn hvr-hover" href="{% url 'cart:addtocart' product.id %}">Add to Cart</a>
+                    {% else %}
+                     <h2>OUT OF STOCK</h2>
+                    {% endif %}
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+    </div>
+{% endblock %}
